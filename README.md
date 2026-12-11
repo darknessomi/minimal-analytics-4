@@ -1,6 +1,6 @@
 # Minimal Analytics 4
 
-Host [gtag.js](gtag.js) on your own site and use it as the default entry point for this fork. By default, the script sends events to `/g/collect` on the page's origin. Pass a different `server_container_url` to send a measurement ID's events to another collector. The script runs in the browser without fetching code from Google.
+Host [gtag.js](gtag.js) on your own site and use it as the default entry point for this fork. By default, the script sends events to `https://www.google-analytics.com/g/collect`, matching the upstream collector. Pass a different `server_container_url` to send a measurement ID's events to another collector. The script runs in the browser without fetching code from Google.
 
 ## React setup
 
@@ -37,10 +37,13 @@ Set both `send_page_view` and `track_history` to `false` when the application al
 
 | `gtagOptions.server_container_url` | Event destination |
 | --- | --- |
-| Omitted | `/g/collect` on the page's origin |
+| Omitted | `https://www.google-analytics.com/g/collect` |
+| `window.location.origin` | `/g/collect` on the page's origin |
 | `https://stats.example.com` | `https://stats.example.com/g/collect` |
 | `https://stats.example.com/metrics/` | `https://stats.example.com/metrics/g/collect` |
 | `https://stats.example.com/g/collect` | `https://stats.example.com/g/collect` |
+
+To send events through a same-origin proxy, set `server_container_url: window.location.origin` in your browser initialization. Route that site's `/g/collect` to your collector on the server.
 
 The collector receives one event per POST. Read the GA4 Web fields from the URL query string and expect an empty request body. The script sends through Beacon and falls back to an XHR POST when needed.
 

@@ -31,7 +31,7 @@ SOFTWARE.
   const installed = Symbol.for('minimal-analytics-4.gtag');
   if (layer[installed]) return;
 
-  const defaultEndpoint = '/g/collect';
+  const defaultEndpoint = 'https://www.google-analytics.com/g/collect';
   const sessionTimeout = 30 * 60 * 1000;
   const searchKeys = new Set(['q', 's', 'search', 'query', 'keyword']);
   const downloadExtensions = /\.(pdf|xlsx?|docx?|txt|rtf|csv|exe|key|pps|pptx?|7z|pkg|rar|gz|zip|avi|mov|mp4|mpe?g|wmv|midi?|mp3|wav|wma)$/i;
@@ -86,9 +86,7 @@ SOFTWARE.
 
   function endpointFor(base) {
     try {
-      const url = base == null || base === ''
-        ? new URL(defaultEndpoint, location.href)
-        : new URL(base);
+      const url = new URL(base == null || base === '' ? defaultEndpoint : base);
       if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return;
       let path = url.pathname.replace(/\/+$/, '');
       if (!path.endsWith('/g/collect')) path += '/g/collect';
